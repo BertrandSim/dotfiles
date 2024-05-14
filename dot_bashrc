@@ -123,10 +123,4 @@ fi
 # custom variables, keyboard layouts, paths, and scripts
 # see dot_profile -> ~/.profile
 
-
-## use bookmarks (see scripts/bm) 
-if [ -d "$HOME/.bookmarks" ]; then
-  export CDPATH=.:$HOME/.bookmarks
-fi
-
 ########################
