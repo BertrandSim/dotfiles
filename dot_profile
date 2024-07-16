@@ -29,3 +29,6 @@ source $HOME/dotfiles/r_render
 if [ -d "$HOME/.bookmarks" ]; then
   export CDPATH=.:$HOME/.bookmarks
 fi
+
+## grading scripts
+export PATH="$HOME/teaching/grading-scripts:$PATH"
