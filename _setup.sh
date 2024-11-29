@@ -19,6 +19,9 @@ chmod +x $SCRIPTDIR/scripts/bm
 # setup ff firefox search alias
 chmod +x $SCRIPTDIR/scripts/ff
 
+# setup utils
+chmod +x $SCRIPTDIR/scripts/mkcd
+
 # evolution mail client config
 ## rearrange folders
 ## alternatively, in the GUI, Menu > Folder > Edit Sort Order...
