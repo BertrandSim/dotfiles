@@ -1,6 +1,6 @@
 # setup inverse search
 set synctex true
-set synctex-editor-command "gvim +%{line} %{input}"
+set synctex-editor-command "nvim +%{line} %{input}"
 
 # use shortnames for window titles
 # to be able to get the preview the filename easily in a desktop session
