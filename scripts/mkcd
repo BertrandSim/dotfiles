@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# mkdir and cd into the given directory
+# from https://gist.github.com/rajeshg/712300?permalink_comment_id=5091434#gistcomment-5091434
+# mkdir -p allows you to create parent dirs and also doesnt error if a dir already exists, meaning that you can still mkcd even if the dir already exists (effectively just cd)
+
+function mkcd() {
+    mkdir -p $@ && cd $@;
+}
