@@ -32,3 +32,6 @@ fi
 
 ## grading scripts
 export PATH="$HOME/teaching/grading-scripts:$PATH"
+
+## lilypond
+export PATH="/usr/local/lilypond/lilypond-2.24.3/bin:$PATH"
