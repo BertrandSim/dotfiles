@@ -15,8 +15,8 @@ export PATH="/usr/local/texlive/2024/bin/x86_64-linux:$PATH"
 export MANPATH="/usr/local/texlive/2024/texmf-dist/doc/man:$MANPATH"
 export INFOPATH="/usr/local/texlive/2024/texmf-dist/doc/info:$INFOPATH"
 
-## MATLAB 2024a
-export PATH="/usr/local/MATLAB/R2024a/bin:$PATH"
+## MATLAB 2024b
+export PATH="/usr/local/MATLAB/R2024b/bin:$PATH"
 
 ## personal scripts
 export PATH="$HOME/dotfiles/scripts:$PATH"
