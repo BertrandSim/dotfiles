@@ -11,6 +11,7 @@ ln -s $SCRIPTDIR/dot_latexmkrc ~/.latexmkrc
 
 ln -s $SCRIPTDIR/keyboard-scripts ~/keyboard-scripts
 ln -s $SCRIPTDIR/keyboard-scripts/dot_XCompose ~/.XCompose
+sudo ln -s $SCRIPTDIR/keyboard-scripts/symbols/sym /usr/share/X11/xkb/symbols/sym # may require permissions; if so, run separately.
 
 # setup ~/.bookmarks
 ./bm_init.sh
