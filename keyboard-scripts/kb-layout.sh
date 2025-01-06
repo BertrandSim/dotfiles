@@ -17,3 +17,7 @@ setxkbmap -option lv3:ralt_switch_multikey # Right Alt is 3rd layer, Shift+Right
 #   /usr/share/X11/locale/en_US.UTF-8/Compose
 # custom compose sequences: 
 #   ./keyboard-scripts/dot_Xcompose
+
+# use custom layout, with symbols on 3rd layer:
+setxkbmap -layout sym
+#   /usr/share/X11/xkb/symbols/sym
