@@ -4,6 +4,7 @@ include "%L"   # load default compose sequences in
 <Multi_key> <l> <t> <e>     : "≤" U2264	# also <=
 <Multi_key> <g> <t> <e>     : "≥" U2265	# also >=
 <Multi_key> <n> <e> <q>     : "≠" U2260	# also =/, /=
+<Multi_key> <n> <f> <t>     : "∞" U221e	# also 88
 <Multi_key> <I> <n> <f>     : "∞" U221e	# also 88
 <Multi_key> <i> <n> <t>     : "∫" U222b	# INTEGRAL
 <Multi_key> <i> <2> <n> <t> : "∬" U222c # DOUBLE INTEGRAL
