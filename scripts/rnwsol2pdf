@@ -1,0 +1,15 @@
+#!/bin/bash
+
+path=$(dirname "$1")
+base=$(basename "$1")
+filesansext=${base%%.*}
+
+Rscript -e "knitr::knit(
+  '$1',
+  output=paste0('${path}','/','${filesansext}','.tex')
+)"
+
+# use a suffix -soln for the jobname. This will be used in the Rnw/tex document
+latexmk -pdf -quiet -interaction=nonstopmode -synctex=1 \
+  -output-directory=${path} \
+  -jobname=${filesansext}-soln ${path}/${filesansext}.tex
