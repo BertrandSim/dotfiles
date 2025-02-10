@@ -8,7 +8,8 @@ xkb_symbols "basic" {
 
     name[Group1]="English (sym)";
 
-    key <AC01>	{ [         a,          A,  asciicircum,        caron ] };
+    key <AD02>	{ [         w,          W,         plus,        caron ] };
+    key <AC01>	{ [         a,          A,  asciicircum,        caret ] };
     key <AC02>	{ [         s,          S,   underscore,      section ] };
     key <AC07>	{ [         j,          J,            1,    parenleft ] };
     key <AC08>	{ [         k,          K,            2,   parenright ] };
