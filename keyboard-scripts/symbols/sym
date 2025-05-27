@@ -1,5 +1,6 @@
 // Specific symbols on the third and higher layers
 // Based on the gb and latin layouts
+//   usr/share/X11/xkb/symbols
 
 default partial 
 xkb_symbols "basic" {
@@ -9,8 +10,8 @@ xkb_symbols "basic" {
     name[Group1]="English (sym)";
 
     key <AD02>	{ [         w,          W,         plus,        caron ] };
-    key <AD03>	{ [         e,          E,        minus,       macron ] };
-    key <AC01>	{ [         a,          A,  asciicircum,        caret ] };
+    key <AD03>	{ [         e,          E,       dollar,       macron ] };   // $ to go to the end, like Ctrl-e
+    key <AC01>	{ [         a,          A,  asciicircum,        caret ] };   // ^ to go to the start, like Ctrl-a
     key <AC02>	{ [         s,          S,   underscore,      section ] };
     key <AC07>	{ [         j,          J,            1,    parenleft ] };
     key <AC08>	{ [         k,          K,            2,   parenright ] };
