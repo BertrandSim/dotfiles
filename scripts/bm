@@ -12,7 +12,7 @@
 
 # setup with bm_init.sh before using this script.
 
-if [[ $1 = "add" ]]; then
+if [[ $1 = "add" && $# = 3 ]]; then
   if [[ "$2" = /* ]];
   then
     dir="$2" # Absolute path
