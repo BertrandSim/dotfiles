@@ -94,19 +94,23 @@ bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
+# splits 
 # split in horizontal orientation
-bindsym $mod+h split h
-
+bindsym $mod+i split h
 # split in vertical orientation
-bindsym $mod+v split v
+bindsym $mod+o split v
+# "split stack"
+bindsym $mod+p split h, layout stacking
+# "split tab"
+bindsym $mod+u split h, layout tabbed
+# https://faq.i3wm.org/question/4850/why-is-there-no-split-tabbedstacked.1.html
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
 
-# change container layout (stacked, tabbed, toggle split)
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+# layouts (toggle split, toggle stacked/tabbed)
+bindsym $mod+a layout toggle split
+bindsym $mod+s layout toggle stacking tabbed
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
@@ -115,10 +119,10 @@ bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 
 # focus the parent container
-bindsym $mod+a focus parent
-
+bindsym $mod+bracketleft focus parent
 # focus the child container
-#bindsym $mod+d focus child
+bindsym $mod+bracketright focus child
+
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
