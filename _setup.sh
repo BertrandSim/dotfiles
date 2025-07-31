@@ -13,6 +13,10 @@ ln -s $SCRIPTDIR/keyboard-scripts ~/keyboard-scripts
 ln -s $SCRIPTDIR/keyboard-scripts/dot_XCompose ~/.XCompose
 sudo ln -s $SCRIPTDIR/keyboard-scripts/symbols/sym /usr/share/X11/xkb/symbols/sym # may require permissions; if so, run separately.
 
+ln -s $SCRIPTDIR/dot_i3 ~/.config/i3/config
+ln -s $SCRIPTDIR/dot_i3status ~/.config/i3status/config
+ln -s $SCRIPTDIR/betterlockscreenrc ~/.config/betterlockscreen/betterlockscreenrc
+
 # setup ~/.bookmarks
 ./bm_init.sh
 chmod +x $SCRIPTDIR/scripts/bm
