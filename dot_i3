@@ -206,6 +206,9 @@ bindsym --release $mod+Print exec gnome-screenshot -i
 for_window [class="Gnome-screenshot"] floating enable
 
 # lock
+# wallpaper
+exec_always feh --bg-fill /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pavement-JJ_Harrison.jpeg
+
 bindsym $mod+shift+o exec "i3lock -c 121212"
 
 # touchpad settings
