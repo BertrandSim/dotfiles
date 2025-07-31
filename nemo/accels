@@ -14,7 +14,7 @@
 ; (gtk_accel_path "<Actions>/DirViewActions/Create Link" "<Primary>m")
 ; (gtk_accel_path "<Actions>/DirViewActions/Redo" "<Primary>y")
 ; (gtk_accel_path "<Actions>/ShellActions/CompactView" "<Primary>3")
-; (gtk_accel_path "<Actions>/ShellActions/Add Bookmark" "<Primary>d")
+(gtk_accel_path "<Actions>/ShellActions/Add Bookmark" "")
 ; (gtk_accel_path "<Actions>/ShellActions/Preferences" "")
 ; (gtk_accel_path "<Actions>/ClipboardActions/Copy" "<Primary>c")
 ; (gtk_accel_path "<Actions>/IconViewActions/Reversed Order" "")
