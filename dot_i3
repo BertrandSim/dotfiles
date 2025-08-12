@@ -105,6 +105,8 @@ bindsym $mod+u split h, layout tabbed
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
+# fullscreen, spanning across multiple monitors (all available outputs)
+bindsym $mod+shift+f fullscreen toggle global
 
 # layouts (toggle split, toggle stacked/tabbed)
 bindsym $mod+a layout toggle split
