@@ -149,9 +149,9 @@ bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
-## PgUp / PgDn to move to previous / next workspace
-bindsym $mod+Prior workspace prev
-bindsym $mod+Next workspace next
+## PgUp / PgDn to switch to previous / next workspace
+bindsym $mod+Prior workspace prev_on_output
+bindsym $mod+Next workspace next_on_output
 
 # move focused container to workspace
 bindsym $mod+Shift+1 move container to workspace number $ws1
