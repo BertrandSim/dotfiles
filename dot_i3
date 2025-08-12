@@ -70,6 +70,7 @@ bindsym $mod+d exec --no-startup-id dmenu_run
 # .desktop file. It is a wrapper around dmenu, so you need that installed.
 # bindcode $mod+40 exec --no-startup-id i3-dmenu-desktop
 
+# moving around {{{
 # change focus
 bindsym $mod+h focus left
 bindsym $mod+j focus down
@@ -92,7 +93,13 @@ bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
-# splits 
+# focus the parent container
+bindsym $mod+bracketleft focus parent
+# focus the child container
+bindsym $mod+bracketright focus child
+# }}}
+
+# splits and layouts {{{
 # split in horizontal orientation
 bindsym $mod+i split h
 # split in vertical orientation
@@ -103,14 +110,15 @@ bindsym $mod+y split h, layout stacking
 bindsym $mod+u split h, layout tabbed
 # https://faq.i3wm.org/question/4850/why-is-there-no-split-tabbedstacked.1.html
 
+# layouts (toggle split, toggle stacked/tabbed)
+bindsym $mod+a layout toggle split
+bindsym $mod+s layout toggle stacking tabbed
+# }}}
+
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
 # fullscreen, spanning across multiple monitors (all available outputs)
 bindsym $mod+shift+f fullscreen toggle global
-
-# layouts (toggle split, toggle stacked/tabbed)
-bindsym $mod+a layout toggle split
-bindsym $mod+s layout toggle stacking tabbed
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
@@ -118,12 +126,7 @@ bindsym $mod+Shift+space floating toggle
 # change focus between tiling / floating windows
 bindsym $mod+space focus mode_toggle
 
-# focus the parent container
-bindsym $mod+bracketleft focus parent
-# focus the child container
-bindsym $mod+bracketright focus child
-
-
+# workspaces {{{
 # Define names for workspaces 
 set $ws1 "1: Music"
 set $ws2 "2"
@@ -163,9 +166,9 @@ bindsym $mod+Shift+7 move container to workspace number $ws7
 bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
+# }}}
 
-
-# outputs / monitors
+# outputs / monitors {{{
 ## switch focus to a specific output
 bindsym $mod+n focus output next
 bindsym $mod+p focus output primary
@@ -178,11 +181,10 @@ bindsym $mod+shift+p move container to output primary
 bindsym $mod+ctrl+n move workspace to output next
 bindsym $mod+ctrl+p move workspace to output primary
 
-
 # workspaces to specific outputs
 ## reserve workspace 3 for second screen
 workspace $ws3 output HDMI-A-0 DisplayPort-0 eDP
-
+# }}}
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -245,3 +247,5 @@ exec xinput set-prop "ASUE140D:00 04F3:31B9 Touchpad" "libinput Natural Scrollin
 bar {
         status_command i3status
 }
+
+# vim: foldmethod=marker foldlevel=0 fileformat=unix foldmarker={{{,}}}
