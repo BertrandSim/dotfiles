@@ -226,7 +226,12 @@ bindsym --release $mod+Print exec gnome-screenshot -i
 #  float the interactive dialogues
 for_window [class="Gnome-screenshot"] floating enable
 
-# lock
+# window-specific settings
+## compose messages in a floating window
+for_window [class="Evolution" window_role="EMsgComposer*"] floating enable \
+   resize set 1800 1000, move position center
+## print preview for pdf reader
+for_window [class="Xreader-previewer"] floating enable 
 # wallpaper
 exec_always feh --bg-fill /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pavement-JJ_Harrison.jpeg
 
