@@ -1,6 +1,16 @@
 include "%L"   # load default compose sequences in 
                # /usr/share/X11/locale/en_US.UTF-8/Compose
 
+
+# dashes
+<Multi_key> <n> <d>         : "–" U2013 # EN DASH # also --.
+<Multi_key> <m> <d>         : "—" U2014 # EM DASH # also ---
+
+# dots and bullets
+<Multi_key> <b> <period>    : "•" enfilledcircbullet # BULLET # also .=
+<Multi_key> <c> <period>    : "·" periodcentered # MIDDLE DOT # also .- .^
+
+# math operators
 <Multi_key> <l> <t> <e>     : "≤" U2264	# also <=
 <Multi_key> <g> <t> <e>     : "≥" U2265	# also >=
 <Multi_key> <n> <e> <q>     : "≠" U2260	# also =/, /=
