@@ -21,3 +21,5 @@ setxkbmap -option lv3:ralt_switch_multikey # Right Alt is 3rd layer, Shift+Right
 # use custom layout, with symbols on 3rd layer:
 setxkbmap -layout sym
 #   /usr/share/X11/xkb/symbols/sym
+
+# for external keyboards, see kb-usb.sh
