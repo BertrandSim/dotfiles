@@ -217,8 +217,24 @@ mode "resize" {
         bindsym Escape mode "default"
         bindsym $mod+r mode "default"
 }
-
 bindsym $mod+r mode "resize"
+
+# monitor setup
+mode "multimonitor" {
+        # off
+	bindsym o exec ~/.screenlayout/one-only.sh
+	# mirror 1920x1080
+	bindsym m exec ~/.screenlayout/lt21-mirror.sh
+	# extend with external monitor rotated to the side
+	bindsym r exec ~/.screenlayout/office-left1-side.sh
+	# bindsym 0 autorandr ...
+	# bindsym = autorandr ...
+	# place above | below | right-of | left-of primary
+	# bindsym h/j/k/l autorandr ...
+        bindsym Escape mode "default"
+	# bindsym Return mode "default"
+}
+bindsym $mod+m mode "multimonitor"
 
 # screencapture
 bindsym --release Print exec gnome-screenshot -a
