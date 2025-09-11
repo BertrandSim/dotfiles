@@ -183,7 +183,7 @@ bindsym $mod+ctrl+p move workspace to output primary
 
 # workspaces to specific outputs
 ## reserve workspace 3 for second screen
-workspace $ws3 output HDMI-A-0 DisplayPort-0 eDP
+# workspace $ws3 output HDMI-A-0 DisplayPort-0 eDP
 # }}}
 
 # reload the configuration file
