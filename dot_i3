@@ -222,11 +222,11 @@ bindsym $mod+r mode "resize"
 # monitor setup
 mode "multimonitor" {
         # off
-	bindsym o exec ~/.screenlayout/one-only.sh
+	bindsym o exec ~/.screenlayout/one-only.sh, mode "default"
 	# mirror 1920x1080
-	bindsym m exec ~/.screenlayout/lt21-mirror.sh
+	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
 	# extend with external monitor rotated to the side
-	bindsym r exec ~/.screenlayout/office-left1-side.sh
+	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# bindsym 0 autorandr ...
 	# bindsym = autorandr ...
 	# place above | below | right-of | left-of primary
