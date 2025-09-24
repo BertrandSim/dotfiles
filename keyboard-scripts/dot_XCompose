@@ -11,14 +11,20 @@ include "%L"   # load default compose sequences in
 <Multi_key> <c> <period>    : "·" periodcentered # MIDDLE DOT # also .- .^
 
 # math operators
+<Multi_key> <p> <m>         : "±" plusminus # PLUS-MINUS SIGN # also +-
+<Multi_key> <m> <p>         : "∓" U2213 # MINUS-OR-PLUS SIGN 
+<Multi_key> <minus> <plus>  : "∓" U2213 # MINUS-OR-PLUS SIGN # to overwrite -+ -> ±
 <Multi_key> <l> <t> <e>     : "≤" U2264	# also <=
 <Multi_key> <g> <t> <e>     : "≥" U2265	# also >=
+<Multi_key> <n> <t> <e>     : "≠" U2260	# also =/, /=
 <Multi_key> <n> <e> <q>     : "≠" U2260	# also =/, /=
 <Multi_key> <n> <f> <t>     : "∞" U221e	# also 88
 <Multi_key> <I> <n> <f>     : "∞" U221e	# also 88
 <Multi_key> <i> <n> <t>     : "∫" U222b	# INTEGRAL
 <Multi_key> <i> <2> <n> <t> : "∬" U222c # DOUBLE INTEGRAL
 <Multi_key> <i> <3> <n> <t> : "∭" U222d # TRIPLE INTEGRAL
+<Multi_key> <p> <p>         : "∂" U2202 # PARTIAL DIFFERENTIAL
+<Multi_key> <p> <d>         : "∂" U2202 # PARTIAL DIFFERENTIAL
 
 
 # sets
