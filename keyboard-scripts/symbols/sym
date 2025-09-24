@@ -11,6 +11,7 @@ xkb_symbols "basic" {
 
     key <AD02>	{ [         w,          W,         plus,        caron ] };
     key <AD03>	{ [         e,          E,       dollar,       macron ] };   // $ to go to the end, like Ctrl-e
+    key <AD04>	{ [         r,          R,     asterisk,       macron ] };
     key <AC01>	{ [         a,          A,  asciicircum,        caret ] };   // ^ to go to the start, like Ctrl-a
     key <AC02>	{ [         s,          S,   underscore,      section ] };
     key <AC07>	{ [         j,          J,            1,    parenleft ] };
