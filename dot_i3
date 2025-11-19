@@ -258,6 +258,18 @@ exec_always betterlockscreen -u /home/bertrand-sim/Pictures/wallpapers/Tessellat
 bindsym $mod+semicolon exec betterlockscreen -l dim
 # bindsym $mod+semicolon exec "i3lock -c 121212"
 
+# execute
+bindsym $mod+x mode "execute"
+mode "execute" {
+	bindsym u exec --no-startup-id ~/keyboard-scripts/kb-usb.sh, mode "default"
+	bindsym d exec --no-startup-id nemo ~/Downloads, mode "default"
+	bindsym e exec --no-startup-id nemo ~, mode "default"
+
+	# exit mode: "Enter" or "Escape"
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+
 # touchpad settings
 #  tap to click
 exec xinput set-prop "ASUE140D:00 04F3:31B9 Touchpad" "libinput Tapping Enabled" 1 
