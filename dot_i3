@@ -222,6 +222,8 @@ mode "multimonitor" {
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
+	# launch arandr gui
+	bindsym a exec arandr, mode "default"
 	# bindsym 0 autorandr ...
 	# bindsym = autorandr ...
 	# place above | below | right-of | left-of primary
