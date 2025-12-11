@@ -116,6 +116,11 @@ bindsym $mod+a layout toggle split
 bindsym $mod+s layout toggle stacking tabbed
 # }}}
 
+# split, mark and move
+# for side-by-side viewing
+bindsym $mod+comma mark --add _dest, split horizontal
+bindsym $mod+period move window to mark _dest
+
 bindsym $mod+r mode "resize"
 # resizing {{{
 # resize window using arrow keys 
