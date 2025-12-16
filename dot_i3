@@ -123,6 +123,15 @@ bindsym $mod+s layout toggle stacking tabbed
 bindsym $mod+comma mark --add _dest, split horizontal
 bindsym $mod+period move window to mark _dest
 
+# move container up a level
+bindsym $mod+shift+braceleft $movetoparent
+set $movetoparent \
+    mark --add _child, \
+    focus parent, focus parent, mark --add _grandparent, \
+    [con_mark="_child"] focus, \
+    move window to mark _grandparent, \
+    unmark _child, unmark _grandparent
+
 bindsym $mod+r mode "resize"
 # resizing {{{
 # resize window using arrow keys 
