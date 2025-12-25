@@ -20,6 +20,7 @@ export PATH="/usr/local/MATLAB/R2024b/bin:$PATH"
 
 ## personal scripts
 export PATH="$HOME/dotfiles/scripts:$PATH"
+export PATH="$HOME/dotfiles/scripts/i3:$PATH"
 
 # custom r scripts
 ## render rmd to pdf, with optional solutions
