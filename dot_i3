@@ -132,6 +132,9 @@ set $movetoparent \
     move window to mark _grandparent, \
     unmark _child, unmark _grandparent
 
+# move containers to parent
+bindsym $mod+shift+minus exec i3_flatten_one.py
+
 # disband side-by-side
 bindsym $mod+shift+less $disbandsideside
 set $disbandsideside \
