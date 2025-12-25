@@ -132,6 +132,24 @@ set $movetoparent \
     move window to mark _grandparent, \
     unmark _child, unmark _grandparent
 
+# disband side-by-side
+bindsym $mod+shift+less $disbandsideside
+set $disbandsideside \
+    mark --add _sschild, \
+    focus next sibling, \
+    mark --add _sschild1, \
+    focus parent, focus parent, mark --add _grandparent, \
+    [con_mark="_sschild"] focus, \
+    move window to mark _grandparent, \
+    [con_mark="_sschild1"] focus, \
+    move window to mark _grandparent, \
+    unmark _sschild, unmark _sschild1, unmark _grandparent
+    
+    # for_window [con_mark="^_sschild.*$"] move window to mark _grandparent
+    # for_window [con_mark="^_sschild.*$"] mark --replace
+    # unmark _grandparent
+
+
 bindsym $mod+r mode "resize"
 # resizing {{{
 # resize window using arrow keys 
