@@ -27,6 +27,7 @@ alias gti='git'
 # alias  gi='git'
 
 alias gs='git status'
+alias gs.='gs .'  # git status for current directory and sub-directories
 alias gd='git diff'
 alias gdc='git diff --cached'
 alias gdw='git dfw' # show a word diff (vs line diff)
