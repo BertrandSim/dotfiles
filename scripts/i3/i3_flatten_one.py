@@ -1,3 +1,4 @@
+#!/bin/python3
 from i3ipc import Connection, Event
 
 """ removes one layer of containers, eg., from
