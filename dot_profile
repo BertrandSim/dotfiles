@@ -10,6 +10,8 @@ export EDITOR=nvim
 ~/keyboard-scripts/kb-layout.sh
 
 # custom paths
+## binaries for local user
+export PATH="$HOME/.local/bin:$PATH"
 ## texlive 2024
 export PATH="/usr/local/texlive/2024/bin/x86_64-linux:$PATH"
 export MANPATH="/usr/local/texlive/2024/texmf-dist/doc/man:$MANPATH"
@@ -17,6 +19,9 @@ export INFOPATH="/usr/local/texlive/2024/texmf-dist/doc/info:$INFOPATH"
 
 ## MATLAB 2024b
 export PATH="/usr/local/MATLAB/R2024b/bin:$PATH"
+
+## firefox
+export PATH="/opt/firefox/firefox-2025:$PATH"
 
 ## personal scripts
 export PATH="$HOME/dotfiles/scripts:$PATH"
