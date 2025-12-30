@@ -262,7 +262,17 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
 # screencapture
-bindsym --release Print exec gnome-screenshot -a
+# without modifiers, select an area
+bindsym --release Print exec gnome-screenshot --area
+# with ctrl, send directly to clipboard
+# workaround https://askubuntu.com/a/1212806/1656149
+bindsym --release Control+Print exec gnome-screenshot -acf /tmp/gnome-screen \
+    && cat /tmp/gnome-screen | xclip -i -selection clipboard -target image/png
+# with shift, take entire window
+bindsym --release Shift+Print exec gnome-screenshot --window
+bindsym --release Control+Shift+Print exec gnome-screenshot -wcf /tmp/gnome-screen \
+    && cat /tmp/gnome-screen | xclip -i -selection clipboard -target image/png
+# with super, interactive mode
 bindsym --release $mod+Print exec gnome-screenshot -i
 #  float the interactive dialogues
 for_window [class="Gnome-screenshot"] floating enable
