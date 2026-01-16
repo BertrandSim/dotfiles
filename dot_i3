@@ -241,6 +241,8 @@ mode "multimonitor" {
 	bindsym o exec ~/.screenlayout/one-only.sh, mode "default"
 	# mirror 1920x1080
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
+	# mirror 1280x720 -> scaled 1.5 -> 1920x1080
+	bindsym u exec ~/.screenlayout/ut-mirror.sh, mode "default"
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# launch arandr gui
