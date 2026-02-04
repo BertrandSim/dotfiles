@@ -26,7 +26,8 @@ chmod +x $SCRIPTDIR/scripts/bm
 chmod +x $SCRIPTDIR/scripts/ff
 
 # setup utils
-chmod +x $SCRIPTDIR/scripts/mkcd
+chmod +x $SCRIPTDIR/scripts/bright
+chmod +x $SCRIPTDIR/scripts/clip2tex
 
 # evolution mail client config
 ## rearrange folders
