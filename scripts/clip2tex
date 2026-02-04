@@ -1,0 +1,6 @@
+#!/bin/sh
+# take a screenshot, convert to tex, and put in on the clipboard.
+gnome-screenshot -af /tmp/gnome-screen
+pix2tex /tmp/gnome-screen > /tmp/pix2texout 
+cat /tmp/pix2texout | sed 's?/tmp/gnome-screen: ??' | xclip -i -sel clipboard
+

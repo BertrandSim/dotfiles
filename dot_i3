@@ -285,8 +285,8 @@ for_window [class="Evolution" window_role="EMsgComposer*"] floating enable \
    resize set 1800 1000, move position center
 ## print preview for pdf reader
 for_window [class="Xreader-previewer"] floating enable 
-## latexocr gui
-for_window [title="LaTeX OCR"] floating enable
+
+
 # wallpaper
 exec_always feh --bg-fill /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pavement-JJ_Harrison.jpeg
 
@@ -305,7 +305,8 @@ bindsym $mod+x mode "execute"
 mode "execute" {
 	bindsym u exec --no-startup-id ~/keyboard-scripts/kb-usb.sh, mode "default"
 	bindsym d exec --no-startup-id nemo ~/Downloads, mode "default"
-	bindsym F11 exec --no-startup-id latexocr, mode "default"
+	bindsym l exec --no-startup-id clip2tex, mode "default"
+	# based on pix2tex
         # https://github.com/lukas-blecher/LaTeX-OCR
 
 	# exit mode: "Enter" or "Escape"
