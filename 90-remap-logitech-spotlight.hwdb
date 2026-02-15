@@ -1,0 +1,16 @@
+evdev:input:b0003v046DpC53Ee0111*
+ KEYBOARD_KEY_7004f=pagedown # change right to pagedown
+ KEYBOARD_KEY_70050=pageup   # change left to pageup 
+
+# evtest output device 20
+# 7004f
+# code 106 (key_right)
+# 70050
+# code 105 (key_left)
+
+# evtest output device 21 (mouse)
+# 90001
+# code 272 (btn_left)
+# Event type 2 (EV_REL)
+#     Event code 0 (REL_X)
+#     Event code 1 (REL_Y)

@@ -13,6 +13,7 @@ ln -s $SCRIPTDIR/ipython_config.py ~/.ipython/profile_default/ipython_config.py
 ln -s $SCRIPTDIR/keyboard-scripts ~/keyboard-scripts
 ln -s $SCRIPTDIR/keyboard-scripts/dot_XCompose ~/.XCompose
 sudo ln -s $SCRIPTDIR/keyboard-scripts/symbols/sym /usr/share/X11/xkb/symbols/sym # may require permissions; if so, run separately.
+sudo cp $SCRIPTDIR/90-remap-logitech-spotlight.hwdb /etc/udev/hwdb.d/ # remap keys on device
 
 ln -s $SCRIPTDIR/dot_i3 ~/.config/i3/config
 ln -s $SCRIPTDIR/dot_i3status ~/.config/i3status/config
