@@ -246,6 +246,8 @@ mode "multimonitor" {
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
 	# mirror 1280x720 -> scaled 1.5 -> 1920x1080
 	bindsym u exec ~/.screenlayout/ut-mirror.sh, mode "default"
+	# extend submode
+	bindsym e mode "m-extend"
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# launch arandr gui
@@ -254,9 +256,19 @@ mode "multimonitor" {
 	# bindsym = autorandr ...
 	# place above | below | right-of | left-of primary
 	# bindsym h/j/k/l autorandr ...
+
         bindsym Escape mode "default"
 	# bindsym Return mode "default"
 }
+mode "m-extend" {
+	# `ew` places secondary monitor left of primary
+	bindsym w exec ~/.screenlayout/ext-left, mode "default" 
+	# `er` places secondary monitor left of primary
+	bindsym r exec ~/.screenlayout/ext-right, mode "default"
+
+	bindsym Escape mode "default"
+}
+
 # }}}
 
 # reload the configuration file
