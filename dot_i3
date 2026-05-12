@@ -240,8 +240,10 @@ bindsym $mod+ctrl+p move workspace to output primary
 # multimonitor configs {{{
 bindsym $mod+m mode "multimonitor"
 mode "multimonitor" {
-        # off
-	bindsym o exec ~/.screenlayout/one-only.sh, mode "default"
+        # off, ie. primary output only
+	bindsym o exec ~/.screenlayout/1st-only, mode "default"
+        # secondary output only
+	bindsym 2 exec ~/.screenlayout/2nd-only, mode "default"
 	# mirror 1920x1080
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
 	# mirror 1280x720 -> scaled 1.5 -> 1920x1080
