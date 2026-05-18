@@ -1,0 +1,56 @@
+#!/bin/bash
+# WIP
+# args: output, scale, ...
+# eg. ext-left HDMI-A-0 
+# eg. ext-left HDMI-A-0 2x2
+# eg. ext-left HDMI-A-0 2x2 --rotate left
+# 
+
+# print list of output devices
+echo "Connected devices: "
+con=$(xrandr | awk '/\<connected/ {print $1}')
+echo " "$con
+
+echo "Disconnected devices: "
+discon=$(xrandr | awk '/\<disconnected/ {print $1}')
+echo " "$discon
+
+# get secondary output device, either specified in first arg, or chosen from connected devices
+output_dev=${1:-$(echo $con | awk '{print $2}')}
+echo "Selected secondary device: "$output_dev
+
+# exit if no secondary output found
+if [[ -z "$output_dev" ]]; then
+  echo "No output device selected. Exiting..."
+  exit 1
+fi
+
+# get scaling factor, either specified in second arg, or 1x1 (default)
+scale_mult=${2:-1x1}
+
+# get optional arguments, which begin with --xxx
+while [[ "$#" -gt 0 ]]; do
+    if [[ "$1" == --* ]]; then
+        break
+    fi
+    shift # Remove current argument
+done
+optional_args=("$@")
+# echo ${optional_args[@]}
+
+
+# set output accordingly
+xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 0x0 --rotate normal \
+  --output $output_dev --auto --scale $scale_mult --right-of eDP --rotate normal ${optional_args[@]}
+
+
+
+# legacy code (previously from ext-left)
+
+  # --output $output_dev --auto --scale "${2:-1x1}" --left-of eDP --rotate normal
+
+# xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 0x0 --rotate normal \
+#   --output DisplayPort-1 --auto --scale 1x1 --left-of eDP --rotate normal \
+#   --output HDMI-A-0 --off \
+#   --output DisplayPort-0 --off
+

@@ -1,0 +1,52 @@
+#!/bin/bash
+
+# use only secondary output.
+
+# args: second_output, scale, ...
+#
+# eg. 2nd-only HDMI-A-0 
+# eg. 2nd-only HDMI-A-0 2x2
+# eg. 2nd-only HDMI-A-0 2x2 --rotate left
+# eg. 2nd-only ""       1.5x1.5 
+# 
+
+# print list of output devices
+echo "Connected devices: "
+con=$(xrandr | awk '/\<connected/ {print $1}')
+echo " "$con
+
+echo "Disconnected devices: "
+discon=$(xrandr | awk '/\<disconnected/ {print $1}')
+echo " "$discon
+
+# get secondary output device, either specified in first arg, or chosen from connected devices
+output_dev=${1:-$(echo $con | awk '{print $2}')}
+echo "Selected secondary device: "$output_dev
+
+# exit if no secondary output found
+if [[ -z "$output_dev" ]]; then
+  echo "No output device selected. Exiting..."
+  exit 1
+fi
+
+# get resolutions of secondary output [TODO]
+
+# get scaling factor, either specified in second arg, or 1x1 (default)
+scale_mult=${2:-1x1}
+
+# get optional arguments, which begin with --xxx
+while [[ "$#" -gt 0 ]]; do
+    if [[ "$1" == --* ]]; then
+        break
+    fi
+    shift # Remove current argument
+done
+optional_args=("$@")
+# echo ${optional_args[@]}
+
+# set secondary output accordingly
+# and turn off primary output (ie. laptop screen)
+xrandr \
+  --output ${output_dev} --auto --pos 0x0 --rotate normal \
+    --scale ${scale_mult} ${optional_args[@]} \
+  --output eDP --off

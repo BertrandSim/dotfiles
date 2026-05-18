@@ -1,0 +1,57 @@
+#!/bin/bash
+# args: output, scale, ...
+# eg. ext-left HDMI-A-0 
+# eg. ext-left HDMI-A-0 2x2
+# eg. ext-left HDMI-A-0 2x2 --rotate left
+# eg. ext-left ""       1.5x1.5 
+# 
+
+# print list of output devices
+echo "Connected devices: "
+con=$(xrandr | awk '/\<connected/ {print $1}')
+echo " "$con
+
+echo "Disconnected devices: "
+discon=$(xrandr | awk '/\<disconnected/ {print $1}')
+echo " "$discon
+
+# get secondary output device, either specified in first arg, or chosen from connected devices
+output_dev=${1:-$(echo $con | awk '{print $2}')}
+echo "Selected secondary device: "$output_dev
+
+# exit if no secondary output found
+if [[ -z "$output_dev" ]]; then
+  echo "No output device selected. Exiting..."
+  exit 1
+fi
+
+# get scaling factor, either specified in second arg, or 1x1 (default)
+scale_mult=${2:-1x1}
+
+# workaround to `--left-of` glitch:
+# compute width of secondary output _after rescaling_ 
+# and use `--pos` instead
+width_before=$(xrandr | awk "/$output_dev connected/ "'{getline; print $1}' | awk -F'x' '{print $1}')
+width_scale=$(echo $scale_mult | awk -F'x' '{print $1}')
+# width_after=$(($width_before * $width_scale))
+width_after=$(bc <<< "scale=0; ($width_before * $width_scale +0.5)/1") # to nearest integer
+echo "Width of secondary output: "$width_after
+
+# get optional arguments, which begin with --xxx
+while [[ "$#" -gt 0 ]]; do
+    if [[ "$1" == --* ]]; then
+        break
+    fi
+    shift # Remove current argument
+done
+optional_args=("$@")
+# echo ${optional_args[@]}
+
+
+# set output accordingly
+# translate secondary output to the left of primary 
+#  by using a negative offset of ${width_after}
+xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 0x0 --rotate normal \
+  --output ${output_dev} --auto --scale ${scale_mult} --pos -${width_after}x0 --rotate normal ${optional_args[@]}
+
+

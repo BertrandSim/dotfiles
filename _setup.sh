@@ -8,6 +8,7 @@ ln -s $SCRIPTDIR/dot_ctags ~/.ctags
 # ln -s $SCRIPTDIR/dot_Rprofile ~/.Rprofile
 ln -s $SCRIPTDIR/zathurarc ~/.config/zathura/zathurarc
 ln -s $SCRIPTDIR/dot_latexmkrc ~/.latexmkrc
+ln -s $SCRIPTDIR/dot_screenlayout ~/.screenlayout
 ln -s $SCRIPTDIR/ipython_config.py ~/.ipython/profile_default/ipython_config.py 
 
 ln -s $SCRIPTDIR/keyboard-scripts ~/keyboard-scripts
