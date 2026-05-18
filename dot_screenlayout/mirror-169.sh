@@ -11,12 +11,12 @@
 
 # print list of output devices
 echo "Connected devices:"
-con=$(xrandr | awk '/\<connected/ {print $1}')
-echo $con
+con=($(xrandr | awk '/\<connected/ {print $1}'))
+echo ${con[@]}
 
 echo "Disconnected devices:"
-discon=$(xrandr | awk '/\<disconnected/ {print $1}')
-echo $discon
+discon=($(xrandr | awk '/\<disconnected/ {print $1}'))
+echo ${discon[@]}
 
 # get all avail resos per output
 # from https://askubuntu.com/a/1036815/1656149
