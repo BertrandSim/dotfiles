@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # mirror a 16:10 local screen onto a 1920x1080 16:9 external screen
 # using the _external_ screen's resolution as a reference.
 # result is a slightly horizontally squished local screen res.
@@ -23,11 +23,22 @@ echo $discon
 # TODO generalize to external output?
 # $MONITOR = "HDMI-A-0"
 MONITOR="eDP"
-resos=$(xrandr |
+resos=($(xrandr |
   awk -v monitor="^$MONITOR connected" '/connected/ {p = 0}
     $0 ~ monitor {p = 1}
-    /^\s+[0-9]+/ {print $1}')
-echo $resos
+    /^\s+[0-9]+/ {print $1}'))
+widths=($(printf '%s\n' "${resos[@]}" | awk -F'x' '{print $1}'))
+heights=($(printf '%s\n' "${resos[@]}" | awk -F'x' '{print $2}'))
+# widths=$(echo resos | awk -F'x' '{print $1}')
+# heights=$(echo resos | awk -F'x' '{print $2}')
+#
+# echo resos
+echo ${#resos[@]} "resolutions":
+echo ${resos[@]}
+# echo $widths
+# echo ${widths[@]}
+# echo ${#widths[@]}
+# echo $heights
 
 # see which are 16:9
 ## use fs
