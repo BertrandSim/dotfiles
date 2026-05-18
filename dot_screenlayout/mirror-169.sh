@@ -39,6 +39,23 @@ echo ${resos[@]}
 # echo ${widths[@]}
 # echo ${#widths[@]}
 # echo $heights
+# get ratios via np.gcd
+# python3 -c 'import numpy; print(numpy.gcd($widths, $heights))'
+ratios=($(python3 -c "
+import sys, numpy as np
+
+n = len(sys.argv[1:]) // 2
+w = np.array(sys.argv[1:1+n], dtype=int)
+h = np.array(sys.argv[1+n:], dtype=int)
+
+gcd = np.gcd(w, h) 
+w_low = w//gcd
+h_low = h//gcd
+print(*[f\"{x}:{y}\" for x, y in zip(w_low, h_low)])
+" "${widths[@]}" "${heights[@]}"))
+echo ${#ratios[@]} "ratios":
+echo ${ratios[@]}
+
 
 # see which are 16:9
 ## use fs
