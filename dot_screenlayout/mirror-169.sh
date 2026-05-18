@@ -32,13 +32,10 @@ heights=($(printf '%s\n' "${resos[@]}" | awk -F'x' '{print $2}'))
 # widths=$(echo resos | awk -F'x' '{print $1}')
 # heights=$(echo resos | awk -F'x' '{print $2}')
 #
-# echo resos
-echo ${#resos[@]} "resolutions":
-echo ${resos[@]}
-# echo $widths
+# echo ${resos[@]}
 # echo ${widths[@]}
-# echo ${#widths[@]}
-# echo $heights
+# echo ${heights[@]}
+
 # get ratios via np.gcd
 # python3 -c 'import numpy; print(numpy.gcd($widths, $heights))'
 ratios=($(python3 -c "
@@ -53,8 +50,13 @@ w_low = w//gcd
 h_low = h//gcd
 print(*[f\"{x}:{y}\" for x, y in zip(w_low, h_low)])
 " "${widths[@]}" "${heights[@]}"))
-echo ${#ratios[@]} "ratios":
-echo ${ratios[@]}
+#
+# echo ${ratios[@]}
+
+
+# printout
+echo ${#resos[@]} "resolutions" for ${monitor}:
+paste <(printf "%s\n" "${resos[@]}") <(printf "%s\n" "${ratios[@]}") | column -t
 
 
 # see which are 16:9
