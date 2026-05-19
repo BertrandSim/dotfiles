@@ -9,54 +9,30 @@
 # check what 16:9's are available
 # scale accordingly
 
+# load helper functions
+. utils/get_output_devices
+. utils/get_reso_aspects
+
 # print list of output devices
 echo "Connected devices:"
-con=($(xrandr | awk '/\<connected/ {print $1}'))
+con=($(get_con))
 echo ${con[@]}
 
 echo "Disconnected devices:"
-discon=($(xrandr | awk '/\<disconnected/ {print $1}'))
+discon=($(get_discon))
 echo ${discon[@]}
 
-# get all avail resos per output
-# from https://askubuntu.com/a/1036815/1656149
-# TODO generalize to external output?
+# get all avail resos per connected output
 # $MONITOR = "HDMI-A-0"
-MONITOR="eDP"
-resos=($(xrandr |
-  awk -v monitor="^$MONITOR connected" '/connected/ {p = 0}
-    $0 ~ monitor {p = 1}
-    /^\s+[0-9]+/ {print $1}'))
-widths=($(printf '%s\n' "${resos[@]}" | awk -F'x' '{print $1}'))
-heights=($(printf '%s\n' "${resos[@]}" | awk -F'x' '{print $2}'))
-# widths=$(echo resos | awk -F'x' '{print $1}')
-# heights=$(echo resos | awk -F'x' '{print $2}')
-#
-# echo ${resos[@]}
-# echo ${widths[@]}
-# echo ${heights[@]}
+for monitor in ${con[@]}
+do
+    resos=($(get_resolutions monitor))
+    ratios=($(compute_aspects resos))
 
-# get ratios via np.gcd
-# python3 -c 'import numpy; print(numpy.gcd($widths, $heights))'
-ratios=($(python3 -c "
-import sys, numpy as np
-
-n = len(sys.argv[1:]) // 2
-w = np.array(sys.argv[1:1+n], dtype=int)
-h = np.array(sys.argv[1+n:], dtype=int)
-
-gcd = np.gcd(w, h) 
-w_low = w//gcd
-h_low = h//gcd
-print(*[f\"{x}:{y}\" for x, y in zip(w_low, h_low)])
-" "${widths[@]}" "${heights[@]}"))
-#
-# echo ${ratios[@]}
-
-
-# printout
-echo ${#resos[@]} "resolutions" for ${monitor}:
-paste <(printf "%s\n" "${resos[@]}") <(printf "%s\n" "${ratios[@]}") | column -t
+    # print resos with aspect ratios
+    echo ${#resos[@]} "resolutions for" ${monitor}:
+    paste <(printf "%s\n" "${resos[@]}") <(printf "%s\n" "${ratios[@]}") | column -t
+done
 
 
 # see which are 16:9

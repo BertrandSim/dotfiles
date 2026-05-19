@@ -1,0 +1,44 @@
+#!/bin/bash
+
+# get list of resolutions and aspect ratios for a user-specified device
+
+# get list of resolutions a user-specified device
+function get_resolutions() {
+    local -n _monitor="$1"
+    # p=0|p=1 from https://askubuntu.com/a/1036815/1656149
+    echo $(xrandr |
+      awk -v monitor="^$_monitor connected" '/connected/ {p = 0}
+	$0 ~ monitor {p = 1}
+	p' |
+      awk '/^\s+[0-9]+/ {print $1}')
+}
+
+# compute aspect ratios from a list of resolutions
+function compute_aspects() {
+    local -n _resos=$1
+    widths=($(printf '%s\n' "${_resos[@]}" | awk -F'x' '{print $1}'))
+    heights=($(printf '%s\n' "${_resos[@]}" | awk -F'x' '{print $2}'))
+    # widths=$(echo resos | awk -F'x' '{print $1}')
+    # heights=$(echo resos | awk -F'x' '{print $2}')
+    #
+    # echo ${widths[@]}
+    # echo ${heights[@]}
+
+    # get ratios via np.gcd
+    # python3 -c 'import numpy; print(numpy.gcd($widths, $heights))'
+    ratios=($(python3 -c "
+import sys, numpy as np
+
+n = len(sys.argv[1:]) // 2
+w = np.array(sys.argv[1:1+n], dtype=int)
+h = np.array(sys.argv[1+n:], dtype=int)
+
+gcd = np.gcd(w, h) 
+w_low = w//gcd
+h_low = h//gcd
+print(*[f\"{x}:{y}\" for x, y in zip(w_low, h_low)])
+" "${widths[@]}" "${heights[@]}"))
+    
+    echo ${ratios[@]}
+}
+

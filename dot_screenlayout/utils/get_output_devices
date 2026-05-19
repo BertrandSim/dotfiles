@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# get list of connected or disconnected output devices
+
+function get_con() {
+  echo $(xrandr | awk '/\<connected/ {print $1}')
+}
+
+
+function get_discon() {
+  echo $(xrandr | awk '/\<disconnected/ {print $1}')
+}
