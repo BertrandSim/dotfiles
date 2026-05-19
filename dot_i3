@@ -310,7 +310,7 @@ exec_always feh --bg-fill /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pav
 # lockscreen
 exec_always betterlockscreen -u /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pavement-JJ_Harrison.jpeg
 
-set $Locker betterlockscreen -l dim
+set $Locker betterlockscreen -l dim --display 1 --span
 bindsym $mod+semicolon exec --no-startup-id $Locker
 # bindsym $mod+semicolon exec betterlockscreen -l dim
 # bindsym $mod+semicolon exec "i3lock -c 121212"
