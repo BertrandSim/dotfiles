@@ -16,8 +16,8 @@
 [color "status"]
 [color "branch"]
 [core]
-  # editor = gvim
   editor = nvim
+  # editor = gvim
   # editor = vim
   autocrlf = input 	# convert crlf to lf when adding, commiting
   # pager = less -FRSX
@@ -34,17 +34,22 @@
 [commit]
   verbose = true
 [diff]
-  tool = vimdiff
-  guitool = gvimdiff
+  tool = nvimdiff
+  guitool = nvimdiff
 [difftool]
   prompt = false
+[difftool "nvimdiff"]
+  cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
 [merge]
   ff = false     # use merge --no-ff by default
-  tool = vimdiff
-  guitool = gvimdiff
+  tool = nvimdiff
+  guitool = nvimdiff
   conflictstyle = diff3
 [mergetool]
   prompt = false
+[mergetool "nvimdiff"]
+  cmd = "nvim -d \"$LOCAL\" \"$BASE\" \"$REMOTE\" \"$MERGED\" -c 'wincmd w' -c 'wincmd J'"
+  # layout = "LOCAL,BASE,REMOTE / MERGED"
 [github]
   user = BertrandSim
   # token = 
