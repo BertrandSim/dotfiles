@@ -110,6 +110,8 @@
   # ---rebasing---
   rebi    = rebase --interactive
   refine  = !GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash # REbase FIxups, NoEdit
+  # ---cherry-pick---
+  cherp   = cherry-pick
   #
   # ---other---
   subm    = submodule
