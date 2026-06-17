@@ -3,10 +3,15 @@
 # split an output device into two virtual monitors
 # or 
 # remove virtual monitors tied to a particular output
-# usage: 
+#
+# Usage: 
 #   virt-split <output> [<proportion>]
+#   virt-split -v <output> [<proportion>]
 #   virt-split <output> off 
 #
+# -v flag splits device vertically:  1
+#                                   ---
+#                                    2
 # proportion defaults to 0.5
 
 # https://askubuntu.com/questions/150066/split-monitor-in-two
@@ -14,6 +19,7 @@
 
 # load helper functions
 . utils/get_output_devices
+
 
 # print list of output devices
 echo "Connected devices:"
@@ -23,6 +29,17 @@ echo ${con[@]}
 echo "Disconnected devices:"
 discon=($(get_discon))
 echo ${discon[@]}
+
+
+# process options
+while getopts ":v" opt; do
+  case $opt in
+    v) split_vertical=1 ;;
+   \?) echo "Invalid option -$OPTARG specified. Ignoring..." ;;
+  esac
+done
+
+shift "$((OPTIND - 1))"
 
 
 # get selected output via $1
@@ -70,27 +87,43 @@ fi
 
 # otherwise, create virtual monitors
 
-width_px_1=$( bc <<< "${width_px} * ${split} / 1") # takes floor without -l flag in bc
-height_px_1=${height_px}
-xoffset_px_1=${xoffset_px}
-yoffset_px_1=${yoffset_px}
-width_mm_1=$( bc <<< "${width_mm} * ${split} / 1") # take floor
-height_mm_1=${height_mm}
+if [ "$split_vertical" ]; then
+  height_px_1=$( bc <<< "${height_px} * ${split} / 1") # takes floor without -l flag in bc
+  width_px_1=${width_px}
+  yoffset_px_1=${yoffset_px}
+  xoffset_px_1=${xoffset_px}
+  height_mm_1=$( bc <<< "${height_mm} * ${split} / 1") # take floor
+  width_mm_1=${width_mm}
 
-width_px_2=$( bc <<< "(${width_px} - ${width_px_1}) / 1")
-height_px_2=${height_px}
-xoffset_px_2=$( bc <<< "(${xoffset_px}+${width_px_1}) / 1")
-yoffset_px_2=${yoffset_px}
-width_mm_2=$( bc <<< "(${width_mm} - ${width_mm_1}) / 1")
-height_mm_2=${height_mm}
+  height_px_2=$( bc <<< "(${height_px} - ${height_px_1}) / 1")
+  width_px_2=${width_px}
+  yoffset_px_2=$( bc <<< "(${yoffset_px}+${height_px_1}) / 1")
+  xoffset_px_2=${xoffset_px}
+  height_mm_2=$( bc <<< "(${height_mm} - ${height_mm_1}) / 1")
+  width_mm_2=${width_mm}
+
+else 
+  width_px_1=$( bc <<< "${width_px} * ${split} / 1") # takes floor without -l flag in bc
+  height_px_1=${height_px}
+  xoffset_px_1=${xoffset_px}
+  yoffset_px_1=${yoffset_px}
+  width_mm_1=$( bc <<< "${width_mm} * ${split} / 1") # take floor
+  height_mm_1=${height_mm}
+
+  width_px_2=$( bc <<< "(${width_px} - ${width_px_1}) / 1")
+  height_px_2=${height_px}
+  xoffset_px_2=$( bc <<< "(${xoffset_px}+${width_px_1}) / 1")
+  yoffset_px_2=${yoffset_px}
+  width_mm_2=$( bc <<< "(${width_mm} - ${width_mm_1}) / 1")
+  height_mm_2=${height_mm}
+
+fi
+
 
 # echo \
 xrandr \
   --setmonitor "${output_dev}-virt1" \
-  ${width_px_1}/${width_mm_1}x${height_px_1}/${height_mm_1}+${xoffset_px_1}+${yoffset_px_1} ${output_dev}
-
-# echo \
-xrandr \
+  ${width_px_1}/${width_mm_1}x${height_px_1}/${height_mm_1}+${xoffset_px_1}+${yoffset_px_1} ${output_dev} \
   --setmonitor "${output_dev}-virt2" \
   ${width_px_2}/${width_mm_2}x${height_px_2}/${height_mm_2}+${xoffset_px_2}+${yoffset_px_2} none
 
