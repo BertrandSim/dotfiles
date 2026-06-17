@@ -1,0 +1,98 @@
+#!/bin/bash
+
+# split an output device into two virtual monitors
+# or 
+# remove virtual monitors tied to a particular output
+# usage: 
+#   virt-split <output> [<proportion>]
+#   virt-split <output> off 
+#
+# proportion defaults to 0.5
+
+# https://askubuntu.com/questions/150066/split-monitor-in-two
+
+
+# load helper functions
+. utils/get_output_devices
+
+# print list of output devices
+echo "Connected devices:"
+con=($(get_con))
+echo ${con[@]}
+
+echo "Disconnected devices:"
+discon=($(get_discon))
+echo ${discon[@]}
+
+
+# get selected output via $1
+output_dev=$1
+#
+# exit if no output found
+if [[ -z "$output_dev" ]]; then
+  echo "No output device selected. Exiting..."
+  exit 1
+fi
+
+echo "Selected device:" ${output_dev}
+
+# get current resolution (px), and dimensions (mm)
+# echo $(xrandr | awk /"$output_dev connected"/' {print}')
+reso=$(xrandr | awk /"$output_dev connected"/' {print $4}')
+read width_px height_px xoffset_px yoffset_px < <(echo $reso | awk -F'[x+]' '{print $1, $2, $3, $4}')
+read width_mm height_mm < <(xrandr | awk /"$output_dev connected"/' {print $(NF-2), $(NF)}')
+width_mm=${width_mm%mm}
+height_mm=${height_mm%mm}
+echo "  Resolution:" ${width_px} ${height_px} ${xoffset_px} ${yoffset_px}
+echo "  Dimensions:" ${width_mm}mm ${height_mm}mm
+
+# variables: 
+#   width_px
+#   height_px
+#   xoffset_px
+#   yoffset_px
+#   width_mm
+#   height_mm
+# with additional (_1|_2) suffix for the virtual monitors
+
+
+# get split argument, either a proportion, or "off"
+split=${2:-0.5}
+
+# if split is "off", remove virtual monitors
+if [ "$split" == "off" ]; then 
+  echo "Removing virtual monitors tied to $output_dev..."
+  xrandr --delmonitor "${output_dev}-virt1"
+  xrandr --delmonitor "${output_dev}-virt2"
+  exit 0
+fi
+
+
+# otherwise, create virtual monitors
+
+width_px_1=$( bc <<< "${width_px} * ${split} / 1") # takes floor without -l flag in bc
+height_px_1=${height_px}
+xoffset_px_1=${xoffset_px}
+yoffset_px_1=${yoffset_px}
+width_mm_1=$( bc <<< "${width_mm} * ${split} / 1") # take floor
+height_mm_1=${height_mm}
+
+width_px_2=$( bc <<< "(${width_px} - ${width_px_1}) / 1")
+height_px_2=${height_px}
+xoffset_px_2=$( bc <<< "(${xoffset_px}+${width_px_1}) / 1")
+yoffset_px_2=${yoffset_px}
+width_mm_2=$( bc <<< "(${width_mm} - ${width_mm_1}) / 1")
+height_mm_2=${height_mm}
+
+# echo \
+xrandr \
+  --setmonitor "${output_dev}-virt1" \
+  ${width_px_1}/${width_mm_1}x${height_px_1}/${height_mm_1}+${xoffset_px_1}+${yoffset_px_1} ${output_dev}
+
+# echo \
+xrandr \
+  --setmonitor "${output_dev}-virt2" \
+  ${width_px_2}/${width_mm_2}x${height_px_2}/${height_mm_2}+${xoffset_px_2}+${yoffset_px_2} none
+
+# xrandr --setmonitor "monitor_name" "width_px"/"width_mm"x"height_px"/"height_mm"+"xoffset_px"+"yoffset_px" "output_name" 
+
