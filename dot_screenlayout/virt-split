@@ -18,7 +18,8 @@
 
 
 # load helper functions
-. utils/get_output_devices
+SCRIPTDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+. $SCRIPTDIR/utils/get_output_devices
 
 usage="Usage: 
     virt-split -h				show this help

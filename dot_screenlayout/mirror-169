@@ -9,8 +9,9 @@
 #   mirror-169 "2880x1620"
 
 # load helper functions
-. utils/get_output_devices
-. utils/get_reso_aspects
+SCRIPTDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+. $SCRIPTDIR/utils/get_output_devices
+. $SCRIPTDIR/utils/get_reso_aspects
 
 # print list of output devices
 echo "Connected devices:"
