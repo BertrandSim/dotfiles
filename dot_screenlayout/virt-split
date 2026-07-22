@@ -20,6 +20,24 @@
 # load helper functions
 . utils/get_output_devices
 
+usage="Usage: 
+    virt-split -h				show this help
+    virt-split <output> [<proportion>]		split horizontally (left/right)
+    virt-split -v <output> [<proportion>]	split vertically (top/bottom)
+    virt-split <output> off 			remove splits 
+"
+
+# process options
+while getopts ":hv" opt; do
+  case $opt in
+    h) echo "$usage"; exit 0;;
+    v) split_vertical=1 ;;
+   \?) echo "Invalid option -$OPTARG specified. Ignoring..." ;;
+  esac
+done
+
+shift "$((OPTIND - 1))"
+
 
 # print list of output devices
 echo "Connected devices:"
@@ -29,17 +47,6 @@ echo ${con[@]}
 echo "Disconnected devices:"
 discon=($(get_discon))
 echo ${discon[@]}
-
-
-# process options
-while getopts ":v" opt; do
-  case $opt in
-    v) split_vertical=1 ;;
-   \?) echo "Invalid option -$OPTARG specified. Ignoring..." ;;
-  esac
-done
-
-shift "$((OPTIND - 1))"
 
 
 # get selected output via $1
