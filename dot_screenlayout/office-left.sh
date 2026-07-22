@@ -17,7 +17,6 @@ fi
 
 xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 1920x600 --rotate normal \
 --output $output_dev --mode 1920x1080 --pos 0x0 --scale 1x1 --rate 60 --rotate normal
-# --output $output_dev --mode 1920x1080 --pos 0x0 --scale 2x2 --rate 60 --rotate normal
 # --output DisplayPort-0 --off \
 # --output DisplayPort-1 --off
 
