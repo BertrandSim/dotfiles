@@ -42,3 +42,32 @@ print(*[f\"{x}:{y}\" for x, y in zip(w_low, h_low)])
     echo ${ratios[@]}
 }
 
+
+# compute current resolution of an output if active, else default to preferred mode
+function get_cur_reso() {
+    local _output="$1"
+
+    # check if connected 
+    # and if it contains geometry (wxh+x+y).
+    geometry=$(xrandr | 
+        grep -E "^$_output connected" |
+	grep -oE '[0-9]+x[0-9]+\+[0-9]+\+[0-9]+')
+
+    cur_reso=$(echo ${geometry} | awk -F'+' '{print $1}')
+
+    if [ -n "$cur_reso" ]; then
+	echo "$cur_reso"
+    else
+	# fall back to the default/preferred '+' mode if inactive
+	default=$(xrandr | awk -v out="$_output" '
+	    $1 == out {p=1; next} 
+	    p && /^[ \t]+/ && /\+/ {print $1; exit} 
+	    p && !/^[ \t]+/ {exit}')
+	
+	if [ -n "$default" ]; then
+	    echo "$default"
+	else
+	    echo "Error: Output '$_output' not found or disconnected."
+	fi
+    fi
+}
