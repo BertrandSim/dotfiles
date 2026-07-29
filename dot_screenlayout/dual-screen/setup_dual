@@ -1,0 +1,93 @@
+#!/bin/bash
+
+# setup two external output devices
+# mirrored with an internal output device
+#
+#  +------|------+
+#  |      |      |
+#  |      |      |
+#  +------|------+
+#
+#  +-----------+          +-----------+        +-----------+  
+#  |  ==   ==  |          |  ----  =  |        |  =  ----  |  
+#  |           |   <->    |  ----     |   <->  |     ----  |  
+#  |           |          |           |        |           |  
+#  +-----------+          +-----------+        +-----------+  
+
+
+# source helpers
+SCRIPTDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+. $SCRIPTDIR/../utils/get_output_devices
+. $SCRIPTDIR/../utils/get_reso_aspects
+
+# print list of output devices
+echo "Connected devices:"
+con=($(get_con))
+echo "${con[@]}"
+
+echo "Disconnected devices:"
+discon=($(get_discon))
+echo "${discon[@]}"
+
+
+# get external output devices, 
+# either specified in first and second args, 
+# or chosen from connected devices
+output_ext1=${1:-$(echo $con | awk '{print $2}')}
+echo "Selected output device 1: "${output_ext1}
+if [[ -z "${output_ext1}" ]]; then
+  # exit if no output found
+  echo "Output device 1 not found. Exiting..."
+  exit 1
+fi
+output_ext2=${2:-$(echo $con | awk '{print $3}')}
+echo "Selected output device 2: "${output_ext2}
+if [[ -z "${output_ext2}" ]]; then
+  # exit if no output found
+  echo "Output device 2 not found. Exiting..."
+  exit 1
+fi
+
+# get resolutions of external output devices
+reso_ext1=($(get_resolutions output_ext1))
+reso_ext2=($(get_resolutions output_ext2))
+echo "Resolution of device 1: ${reso_ext1}"
+echo "Resolution of device 2: ${reso_ext2}"
+
+# get optional arguments, which begin with --xxx
+while [[ "$#" -gt 0 ]]; do
+    if [[ "$1" == --* ]]; then
+        break
+    fi
+    shift # Remove current argument
+done
+optional_args=("$@")
+# echo ${optional_args[@]}
+
+
+
+# get internal output device, 
+# either specified in third arg, 
+# or chosen from first connected device listed
+output_int=${3:-${con[0]}}
+echo "Selected internal device: "${output_int}
+if [[ -z "${output_int}" ]]; then
+  # exit if no output found
+  echo "Internal output not found. Exiting..."
+  exit 1
+fi
+
+# split internal 70/30 at the start
+# can be changed later.
+# echo . $SCRIPTDIR/../virt-split ${output_int} 0.7
+
+
+# set external outputs accordingly
+echo xrandr \
+  --output ${output_ext1} --pos 0x0 --rotate normal ${optional_args[@]} \
+  --output ${output_ext2} --right-of ${output_ext1} --rotate normal ${optional_args[@]}
+
+# set internal output # TODO
+echo xrandr \
+  --output ${output_int}-virt1 --scale-from ${reso_ext1} --same-as ${output_ext1} \
+  --output ${output_int}-virt2 --scale-from ${reso_ext2} --same-as ${output_ext2}
