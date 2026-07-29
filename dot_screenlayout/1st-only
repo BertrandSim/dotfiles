@@ -1,7 +1,16 @@
 #!/bin/sh
+
+# reset display to show on primary output only, 
+
+# stop if virtual monitor splits exists
+if xrandr --listmonitors | grep -q virt; then
+  echo "Close virtual monitors before proceeding."
+  exit 1
+fi
+
 xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 0x0 --rotate normal \
-xrandr --output eDP --primary --mode 2880x1800 --scale 1x1 --pos 0x0 \
-                    --rotate normal --panning 0x0 \
   --output HDMI-A-0 --off \
   --output DisplayPort-0 --off \
   --output DisplayPort-1 --off
+
+xrandr --output eDP --panning 0x0
