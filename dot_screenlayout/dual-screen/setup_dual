@@ -15,6 +15,10 @@
 #  +-----------+          +-----------+        +-----------+  
 
 
+# Usage:
+#   setup_dual <ext1> <ext2> <int>
+
+
 # source helpers
 SCRIPTDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 . $SCRIPTDIR/../utils/get_output_devices
@@ -48,11 +52,44 @@ if [[ -z "${output_ext2}" ]]; then
   exit 1
 fi
 
+# get internal output device, 
+# either specified in third arg, 
+# or chosen from first connected device listed
+output_int=${3:-${con[0]}}
+echo "Selected internal device: "${output_int}
+if [[ -z "${output_int}" ]]; then
+  # exit if no output found
+  echo "Internal output not found. Exiting..."
+  exit 1
+fi
+
+# reset panning
+xrandr --output ${output_int} --panning 0x0
+xrandr --output ${output_ext1} --panning 0x0
+xrandr --output ${output_ext2} --panning 0x0
+
+
 # get resolutions of external output devices
-reso_ext1=($(get_resolutions output_ext1))
-reso_ext2=($(get_resolutions output_ext2))
+reso_ext1=($(get_cur_reso ${output_ext1}))
+reso_ext2=($(get_cur_reso ${output_ext2}))
 echo "Resolution of device 1: ${reso_ext1}"
 echo "Resolution of device 2: ${reso_ext2}"
+
+
+
+# compute fb for internal output
+ext1_width=$( echo ${reso_ext1} | awk -F'x' '{print $1}')
+ext2_width=$( echo ${reso_ext2} | awk -F'x' '{print $1}')
+fb_width=$(( ext1_width + ext2_width ))
+
+ext1_height=$( echo ${reso_ext1} | awk -F'x' '{print $2}')
+ext2_height=$( echo ${reso_ext2} | awk -F'x' '{print $2}')
+fb_height=$(( ext1_height > ext2_height ? ext1_height : ext2_height ))
+
+
+# split internal 70/30 at the start
+# can be changed later.
+# echo . $SCRIPTDIR/../virt-split ${output_int} 0.7
 
 # get optional arguments, which begin with --xxx
 while [[ "$#" -gt 0 ]]; do
@@ -66,28 +103,16 @@ optional_args=("$@")
 
 
 
-# get internal output device, 
-# either specified in third arg, 
-# or chosen from first connected device listed
-output_int=${3:-${con[0]}}
-echo "Selected internal device: "${output_int}
-if [[ -z "${output_int}" ]]; then
-  # exit if no output found
-  echo "Internal output not found. Exiting..."
-  exit 1
-fi
-
-# split internal 70/30 at the start
-# can be changed later.
-# echo . $SCRIPTDIR/../virt-split ${output_int} 0.7
-
-
 # set external outputs accordingly
 echo xrandr \
-  --output ${output_ext1} --pos 0x0 --rotate normal ${optional_args[@]} \
-  --output ${output_ext2} --right-of ${output_ext1} --rotate normal ${optional_args[@]}
+  --output ${output_ext1} --auto --scale-from ${reso_ext1} --pos 0x0 --rotate normal ${optional_args[@]} \
+  --output ${output_ext2} --auto --scale-from ${reso_ext2} --right-of ${output_ext1} --rotate normal ${optional_args[@]}
+# TODO: scaling may not work well with --right-of here.
 
-# set internal output # TODO
-echo xrandr \
-  --output ${output_int}-virt1 --scale-from ${reso_ext1} --same-as ${output_ext1} \
-  --output ${output_int}-virt2 --scale-from ${reso_ext2} --same-as ${output_ext2}
+# set internal output 
+echo xrandr --fb ${fb_width}x${fb_height}\
+  --output ${output_int} --panning ${fb_width}x${fb_height}
+
+
+  # --output ${output_int}-virt1 --scale-from ${reso_ext1} --same-as ${output_ext1} \
+  # --output ${output_int}-virt2 --scale-from ${reso_ext2} --same-as ${output_ext2}
