@@ -22,8 +22,8 @@ echo "Disconnected devices:"
 discon=($(get_discon))
 echo ${discon[@]}
 
-resos_sel=()
 # get avail resos per connected output
+resos_sel=()  # an array to hold the selected resolution for each output
 for monitor in ${con[@]}
 do
     resos=($(get_resolutions monitor))
@@ -35,7 +35,7 @@ do
     echo "$reso_aspects"
 
     # filter those which are 16:9, and select first resolution 
-    resos_sel+=$(echo "$reso_aspects" | awk '/16:9/ {print $1; exit}')
+    resos_sel+=($(echo "$reso_aspects" | awk '/16:9/ {print $1; exit}'))
     echo Chosen resolution: ${resos_sel[-1]}
 done
 
