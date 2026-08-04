@@ -105,6 +105,8 @@ xrandr \
   --output ${output_ext2} --auto --scale-from ${reso_ext2} --pos ${ext1_width}x0 --rotate normal ${optional_args[@]}
 
 # set internal output 
-xrandr --fb ${fb_width}x${fb_height}\
-  --output ${output_int} --panning ${fb_width}x${fb_height}
+# xrandr --fb ${fb_width}x${fb_height}
+# xrandr --output ${output_int} --panning ${fb_width}x${fb_height}
+xrandr --output ${output_int} --panning ${fb_width}x0
 
+# TODO: --panning with --scale or --scale-from ?

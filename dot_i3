@@ -253,6 +253,8 @@ mode "display" {
 	bindsym e mode "display-extend"
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
+	# dual output setup
+	bindsym d exec ~/.screenlayout/dual-screen/setup_dual_1920x1080.sh, mode "default"
 	# launch arandr gui
 	bindsym a exec arandr, mode "default"
 	# pan to the left|right
