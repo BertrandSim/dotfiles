@@ -223,7 +223,7 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 # outputs / monitors {{{
 ## switch focus to a specific output
 bindsym $mod+n focus output next
-bindsym $mod+p focus output primary
+bindsym $mod+m focus output primary
 
 ## move container to specific output
 bindsym $mod+shift+n move container to output next
@@ -239,8 +239,8 @@ bindsym $mod+ctrl+p move workspace to output primary
 # }}}
 
 # multimonitor configs {{{
-bindsym $mod+m mode "multimonitor"
-mode "multimonitor" {
+bindsym $mod+p mode "display"
+mode "display" {
         # off, ie. primary output only
 	bindsym o exec ~/.screenlayout/1st-only, mode "default"
         # secondary output only
@@ -250,7 +250,7 @@ mode "multimonitor" {
 	# mirror 1280x720 -> scaled 1.5 -> 1920x1080
 	bindsym u exec ~/.screenlayout/ut-mirror.sh, mode "default"
 	# extend submode
-	bindsym e mode "m-extend"
+	bindsym e mode "display-extend"
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# launch arandr gui
@@ -263,7 +263,7 @@ mode "multimonitor" {
         bindsym Escape mode "default"
 	# bindsym Return mode "default"
 }
-mode "m-extend" {
+mode "display-extend" {
 	# `ew` places secondary monitor left of primary
 	bindsym w exec ~/.screenlayout/ext-left, mode "default" 
 	# `er` places secondary monitor left of primary
