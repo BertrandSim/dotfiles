@@ -1,6 +1,7 @@
 #!/bin/sh
 # pans to the leftmost edge
-# by moving the mousepointer to the left edge of the display
+# by moving the mousepointer to the left edge of the screen
+# For multimonitor setups, moves to left edge of the entire framebuffer.
 
 mouseloc=$(xdotool getmouselocation)
 mouseloc_y=$(echo ${mouseloc} | awk '{print $2}' | awk -F':' '{print $2}')
@@ -8,5 +9,6 @@ mouseloc_y=$(echo ${mouseloc} | awk '{print $2}' | awk -F':' '{print $2}')
 # rightmost_x=$(xdotool getdisplaygeometry | awk '{print $1}')
 
 # echo xdotool mousemove 0 ${mouseloc_y}
+xdotool mousemove 0 ${mouseloc_y}
   # offset slightly
-xdotool mousemove 12 ${mouseloc_y}
+xdotool mousemove_relative 12 0

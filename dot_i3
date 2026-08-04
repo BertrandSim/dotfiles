@@ -238,7 +238,7 @@ bindsym $mod+ctrl+p move workspace to output primary
 # workspace $ws3 output HDMI-A-0 DisplayPort-0 eDP
 # }}}
 
-# multimonitor configs {{{
+# display and multimonitor configs {{{
 bindsym $mod+p mode "display"
 mode "display" {
         # off, ie. primary output only
@@ -255,6 +255,9 @@ mode "display" {
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# launch arandr gui
 	bindsym a exec arandr, mode "default"
+	# pan to the left|right
+	bindsym bracketleft exec ~/.screenlayout/pan-left-most.sh, mode "default"
+	bindsym bracketright exec ~/.screenlayout/pan-right-most.sh, mode "default"
 	# bindsym 0 autorandr ...
 	# bindsym = autorandr ...
 	# place above | below | right-of | left-of primary
