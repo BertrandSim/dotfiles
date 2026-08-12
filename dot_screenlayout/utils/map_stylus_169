@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# stylus_device_ids=$(xinput list | grep Stylus | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}')
+stylus_device_ids=$(xinput list | grep pointer | grep ELAN | awk -F'id=' '{print $2}' | awk '{print $1}')
+# echo Devices IDs: 
+# echo "$stylus_device_ids"
+
+for id in $stylus_device_ids; do
+    echo mapping device $id...
+    xinput map-to-output "$id" eDP
+    # scales vertically by a factor of 10/9 ≈ 1.11
+    # TODO: find coord trans that composes scaling and translation (eg. for multi monitor setups)
+    xinput set-prop "$id" "Coordinate Transformation Matrix" 1.0 0.0 0.0 0.0 1.111111 "-0.055555" 0.0 0.0 1.0
+    # check with xinput list-props "$id"
+done
