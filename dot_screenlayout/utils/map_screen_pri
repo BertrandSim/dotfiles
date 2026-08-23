@@ -1,13 +1,13 @@
-#!/bin/sh
+#!/bin/bash
 
-stylus_device_ids=$(xinput list | grep Stylus | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}')
-echo Stylus Devices IDs: 
-echo "$stylus_device_ids"
+stylus_device_ids=($(xinput list | grep Stylus | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}'))
+echo Stylus Device IDs: 
+echo ${stylus_device_ids[@]}
 # does not include touchscreen. One way is to get the vendor:product ids from the Stylus, then filter by vendor:product
 vendor_product=$(xinput list | grep "id=${stylus_device_ids}" | awk '{print $4}')
 echo "$vendor_product"
 device_ids=$(xinput list | grep "${vendor_product}" | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}')
-echo Devices IDs: 
+echo Device IDs: 
 echo "$device_ids"
 
 for id in $device_ids; do
