@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# maps the touch and stylus area to the right half of the display buffer
+
+stylus_device_ids=($(xinput list | grep Stylus | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}'))
+echo Stylus Device IDs: 
+echo ${stylus_device_ids[@]}
+# does not include touchscreen. One way is to get the vendor:product ids from the Stylus, then filter by vendor:product
+vendor_product=$(xinput list | grep "id=${stylus_device_ids}" | awk '{print $4}')
+echo "$vendor_product"
+device_ids=$(xinput list | grep "${vendor_product}" | grep pointer | awk -F'id=' '{print $2}' | awk '{print $1}')
+echo Stylus / Touch Device IDs: 
+echo "$device_ids"
+
+for id in $device_ids; do
+    echo mapping device $id...
+    xinput map-to-output "$id" eDP
+    xinput set-prop "$id" "Coordinate Transformation Matrix" \
+      0.5 0.0 0.5 \
+      0.0 1.0 0.0 \
+      0.0 0.0 1.0
+done
