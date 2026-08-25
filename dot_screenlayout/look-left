@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# moves the mouse to left most edge,
+# and if dual-screen mode is on, 
+# map the touch / and stylus to the left half of the display buffer
+
+SCRIPTDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+. $SCRIPTDIR/pan-left-most.sh
+
+if [ -f "$SCRIPTDIR/dual-screen/_on" ]; then
+    . $SCRIPTDIR/map_screen/map_screen_left
+fi

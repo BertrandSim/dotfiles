@@ -243,7 +243,7 @@ bindsym $mod+p mode "display"
 mode "display" {
         # off, ie. primary output only
 	bindsym o exec ~/.screenlayout/1st-only, mode "default"
-        # secondary output only
+	# secondary output only
 	bindsym 2 exec ~/.screenlayout/2nd-only, mode "default"
 	# mirror 1920x1080
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
@@ -254,18 +254,30 @@ mode "display" {
 	# extend with external monitor rotated to the side
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# dual output setup
-	bindsym d exec ~/.screenlayout/dual-screen/setup_dual_1920x1080.sh, mode "default"
+	bindsym d \
+	    exec ~/.screenlayout/dual-screen/setup_dual_1920x1080.sh, \
+	    exec touch ~/.screenlayout/dual-screen/_on, \
+	    exec ~/.screenlayout/look-left, \
+	    mode "default"
+	    # the created file "dual-screen/_on" functions as a boolean; 
+	    # "look-left" and "look-right" work differently, if the file exists or not
+	# teardown dual output
+	bindsym shift+d \
+	    exec ~/.screenlayout/dual-screen/teardown_dual.sh, \
+	    exec rm ~/.screenlayout/dual-screen/_on, \
+	    exec ~/.screenlayout/map_screen/map_screen_pri, \
+	    mode "default"
 	# launch arandr gui
 	bindsym a exec arandr, mode "default"
-	# pan to the left|right
-	bindsym bracketleft exec ~/.screenlayout/pan-left-most.sh, mode "default"
-	bindsym bracketright exec ~/.screenlayout/pan-right-most.sh, mode "default"
+	# pan to the left|right, and map input touch and stylus if appropriate
+	bindsym bracketleft exec ~/.screenlayout/look-left, mode "default"
+	bindsym bracketright exec ~/.screenlayout/look-right, mode "default"
 	# bindsym 0 autorandr ...
 	# bindsym = autorandr ...
 	# place above | below | right-of | left-of primary
 	# bindsym h/j/k/l autorandr ...
 
-        bindsym Escape mode "default"
+	bindsym Escape mode "default"
 	# bindsym Return mode "default"
 }
 mode "display-extend" {
