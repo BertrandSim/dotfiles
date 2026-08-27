@@ -242,13 +242,22 @@ bindsym $mod+ctrl+p move workspace to output primary
 bindsym $mod+p mode "display"
 mode "display" {
         # off, ie. primary output only
-	bindsym o exec ~/.screenlayout/1st-only, mode "default"
+	bindsym o \
+	    exec ~/.screenlayout/1st-only, \
+	    exec ~/.screenlayout/map_screen/map_screen_pri, \
+	    mode "default"
 	# secondary output only
 	bindsym 2 exec ~/.screenlayout/2nd-only, mode "default"
 	# mirror 1920x1080
 	bindsym m exec ~/.screenlayout/lt21-mirror.sh, mode "default"
 	# mirror 1280x720 -> scaled 1.5 -> 1920x1080
 	bindsym u exec ~/.screenlayout/ut-mirror.sh, mode "default"
+	# mirror 16:9 aspect ratio with 2880x1620 resolution
+	bindsym 9 \
+	    exec ~/.screenlayout/mirror-169 2880x1620, \
+	    exec ~/.screenlayout/map_screen/map_screen_169, \
+	    mode "default"
+	    # TODO: prompt for resolution?
 	# extend submode
 	bindsym e mode "display-extend"
 	# extend with external monitor rotated to the side
