@@ -264,7 +264,7 @@ mode "display" {
 	bindsym s exec ~/.screenlayout/office-left1-side.sh, mode "default"
 	# dual output setup
 	bindsym d \
-	    exec ~/.screenlayout/dual-screen/setup_dual_1920x1080.sh, \
+	    exec ~/.screenlayout/dual-screen/setup_dual_1920.sh, \
 	    exec touch ~/.screenlayout/dual-screen/_on, \
 	    exec ~/.screenlayout/look-left, \
 	    mode "default"
