@@ -227,11 +227,11 @@ bindsym $mod+m focus output primary
 
 ## move container to specific output
 bindsym $mod+shift+n move container to output next
-bindsym $mod+shift+p move container to output primary
+bindsym $mod+shift+m move container to output primary
 
 ## move workspace to specific output
 bindsym $mod+ctrl+n move workspace to output next
-bindsym $mod+ctrl+p move workspace to output primary
+bindsym $mod+ctrl+m move workspace to output primary
 
 # workspaces to specific outputs
 ## reserve workspace 3 for second screen
