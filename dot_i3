@@ -329,7 +329,13 @@ for_window [class="Evolution" window_role="EMsgComposer*"] floating enable \
    resize set 1800 1000, move position center
 ## print preview for pdf reader
 for_window [class="Xreader-previewer"] floating enable 
-
+## virtual apps
+for_window [class="Horizon-client"] floating enable 
+# for_window [instance=".*\.HorizonUnityWindow$"] floating enable 
+# for_window [instance="Google Chrome.HorizonUnityWindow"] floating enable \
+#    resize set 1800 1000, move position center
+# for_window [instance="Windows Explorer.HorizonUnityWindow"] floating enable \
+#    resize set 1800 1000, move position center
 
 # wallpaper
 exec_always feh --bg-fill /home/bertrand-sim/Pictures/wallpapers/Tessellated_Pavement-JJ_Harrison.jpeg
