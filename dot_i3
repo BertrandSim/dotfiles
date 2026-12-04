@@ -355,9 +355,10 @@ bindsym $mod+x mode "execute"
 mode "execute" {
 	bindsym u exec --no-startup-id ~/keyboard-scripts/kb-usb.sh, mode "default"
 	bindsym d exec --no-startup-id xdg-open ~/Downloads, mode "default"
+	bindsym y exec --no-startup-id ~/.screenlayout/map_screen/map_screen_pri, mode "default"
 	bindsym l exec --no-startup-id clip2tex, mode "default"
 	# based on pix2tex
-        # https://github.com/lukas-blecher/LaTeX-OCR
+	# https://github.com/lukas-blecher/LaTeX-OCR
 
 	# exit mode: "Enter" or "Escape"
 	bindsym Return mode "default"
